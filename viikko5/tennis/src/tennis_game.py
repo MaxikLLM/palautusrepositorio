@@ -4,7 +4,6 @@ class TennisGame:
         self.player2_name = player2_name
         self.player1_score = 0
         self.player2_score = 0
-        self.score = ""
 
     def won_point(self, player_name):
         if player_name == self.player1_name:
