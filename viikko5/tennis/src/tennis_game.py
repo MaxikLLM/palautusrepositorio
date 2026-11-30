@@ -37,14 +37,14 @@ class TennisGame:
 
     def get_score(self):
         draw = self.player1_score == self.player2_score
-        atleast_4_points = self.player1_score >= 4 or self.player2_score >= 4
+        has_player_reached_four_points = self.player1_score >= 4 or self.player2_score >= 4
 
         if draw:
             draw_score = self.draw_situation(self.player1_score)
 
             return draw_score
 
-        elif atleast_4_points:
+        elif has_player_reached_four_points:
             score_diff = self.player1_score - self.player2_score
             game_situation = self.game_situation(score_diff)
 
