@@ -84,6 +84,13 @@ class QueryBuilder:
     def has_fewer_than(self, value, attr):
         return QueryBuilder(lambda: And(self._build_query(), HasFewerThan(value, attr)))
 
+    def all_of(self, *queries):
+        def create_query():
+            query_matchers = [query.build() for query in queries]
+            return And(self._build_query(), *query_matchers)
+
+        return QueryBuilder(create_query)
+
     def one_of(self, *queries):
         def create_query():
             query_matchers = [query.build() for query in queries]

@@ -1,0 +1,5 @@
+Agentin ensimmäinen suunnitelma näytti ihan hyvältä. Olen itse tehnyt virheen selityksessä ja pyytänyt, että hän tekee vain vaadittavia asioita. Sitten olen nähnyt, että hän halusi täyttää dokumentaation heti toteutuksen yhteydessä, ja olen pyytänyt, ettei hän tee sitä. Mielestäni agentti noudatti suunnitelmaa, enkä nähnyt hänen toiminnassaan mitään väärää sen suhteen.
+
+Agentin koodi on mielestäni kohtalaisen selkeää. En ole käyttänyt re-kirjastoa niin paljon, minkä takia en ole ihan hyvä ymmärtämään sitä, mutta kokonaisuudessaan ymmärrän, mitä jokainen funktio tekee. Koko funktion koodia on vähän vaikea hahmottaa, koska syntaksi on vähän liian fiksu. Koodin rakenne oli aika selkeä. Hän on myös käyttänyt minulle tuttuja funktioita eli tehtävien 5 ja 6 pinorakenteeseen liittyviä juttuja.
+
+Mielestäni olen oppinut uutta tässä tehtävässä: miten agentin kanssa voi käydä suunnitelmaa läpi ja miten voi pyytää, että hän suunnittelee ensin ja tekee vasta sitten. Osa hänen tuottamastaan koodista oli myös minulle uutta, ja mielestäni olen oppinut siitä osittain.
