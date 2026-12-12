@@ -25,7 +25,8 @@ PELIMUODOT = {
     "ai": "Perinteinen tekoäly",
     "smart_ai": "Parannettu tekoäly",
 }
-VOITTOON_TARVITAAN = 5
+VOITTOON_TARVITAAN = 3
+JOHTO = 2
 
 
 def _kirjaa_kierros(peli, ekan_siirto, tokan_siirto):
@@ -61,10 +62,10 @@ def _kirjaa_kierros(peli, ekan_siirto, tokan_siirto):
         "tulos": tulos,
     }
 
-    if peli["eka_pisteet"] >= VOITTOON_TARVITAAN:
+    if peli["eka_pisteet"] >= VOITTOON_TARVITAAN and (peli["eka_pisteet"] - peli["toka_pisteet"]) >= JOHTO:
         peli["valmis"] = True
         peli["voittaja"] = "Pelaaja 1"
-    elif peli["toka_pisteet"] >= VOITTOON_TARVITAAN:
+    elif peli["toka_pisteet"] >= VOITTOON_TARVITAAN and (peli["toka_pisteet"] - peli["eka_pisteet"]) >= JOHTO:
         peli["valmis"] = True
         peli["voittaja"] = "Pelaaja 2"
 
