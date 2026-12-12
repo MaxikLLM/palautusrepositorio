@@ -3,11 +3,11 @@ from kps_tekoaly import KPSTekoaly
 from kps_parempi_tekoaly import KPSParempiTekoaly
 
 def luo_peli(vastaus):
-    if vastaus.endswith("a"):
+    if vastaus == "a":
         return KPSPelaajaVsPelaaja()
-    if vastaus.endswith("b"):
+    if vastaus == "b":
         return KPSTekoaly()
-    if vastaus.endswith("c"):
+    if vastaus == "c":
         return KPSParempiTekoaly()
 
     return None

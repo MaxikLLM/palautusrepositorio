@@ -23,6 +23,7 @@ Homepage Shows Every Game Mode
     Should Contain    ${response.text}    Pelaaja vastaan pelaaja
     Should Contain    ${response.text}    Perinteinen tekoäly
     Should Contain    ${response.text}    Parannettu tekoäly
+    Should Contain    ${response.text}    kolmella voitolla ja kahden voiton johdolla
     ${stylesheet}=    GET On Session    kps    /static/style.css
     Should Be Equal As Integers    ${stylesheet.status_code}    200
 
@@ -60,16 +61,42 @@ Improved AI Remembers Player Moves
     Should Contain    ${response.text}    Sinä voitit kierroksen
     Should Contain    ${response.text}    Tasapelit
 
-Match Ends When A Player Wins Five Rounds
+Match Ends With Three Wins And A Two-Point Lead
     [Tags]    web
     Start Match    ${MODE_PVP}
-    FOR    ${round}    IN RANGE    5
-        Submit Move    ${MOVE_ROCK}
-        Submit Move    ${MOVE_SCISSORS}
-    END
+    Player One Wins Round
+    Player One Wins Round
+    Player Two Wins Round
+    Player One Wins Round
     ${response}=    GET On Session    kps    /peli
     Should Contain    ${response.text}    Pelaaja 1 voitti!
     Should Not Contain    ${response.text}    Valitse siirtosi
+
+Match Continues With Three Wins And Only A One-Point Lead
+    [Tags]    web
+    Start Match    ${MODE_PVP}
+    Player One Wins Round
+    Player One Wins Round
+    Player Two Wins Round
+    Player Two Wins Round
+    Player One Wins Round
+    ${response}=    GET On Session    kps    /peli
+    Should Not Contain    ${response.text}    Ottelun voittaja
+    Should Contain    ${response.text}    Kierros 6
+
+    Player One Wins Round
+    ${response}=    GET On Session    kps    /peli
+    Should Contain    ${response.text}    Pelaaja 1 voitti!
+
+Second Player Can Win With Three Wins And A Two-Point Lead
+    [Tags]    web
+    Start Match    ${MODE_PVP}
+    Player Two Wins Round
+    Player Two Wins Round
+    Player One Wins Round
+    Player Two Wins Round
+    ${response}=    GET On Session    kps    /peli
+    Should Contain    ${response.text}    Pelaaja 2 voitti!
 
 Player Can End Match Manually
     [Tags]    web
@@ -81,9 +108,8 @@ Player Can End Match Manually
 Player Can Replay The Same Game Mode
     [Tags]    web
     Start Match    ${MODE_PVP}
-    FOR    ${round}    IN RANGE    5
-        Submit Move    ${MOVE_ROCK}
-        Submit Move    ${MOVE_SCISSORS}
+    FOR    ${round}    IN RANGE    3
+        Player One Wins Round
     END
     ${finished}=    GET On Session    kps    /peli
     Should Contain    ${finished.text}    Pelaaja 1 voitti!
@@ -126,3 +152,11 @@ Submit Move
     [Arguments]    ${move}
     ${response}=    POST On Session    kps    /siirto    data=${move}
     Should Be Equal As Integers    ${response.status_code}    200
+
+Player One Wins Round
+    Submit Move    ${MOVE_ROCK}
+    Submit Move    ${MOVE_SCISSORS}
+
+Player Two Wins Round
+    Submit Move    ${MOVE_SCISSORS}
+    Submit Move    ${MOVE_ROCK}

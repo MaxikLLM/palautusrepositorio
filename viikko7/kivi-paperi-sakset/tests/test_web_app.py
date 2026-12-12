@@ -25,6 +25,7 @@ class WebAppTest(unittest.TestCase):
         self.assertIn(b"Pelaaja vastaan pelaaja", vastaus.data)
         self.assertIn(b"Perinteinen teko", vastaus.data)
         self.assertIn(b"Parannettu teko", vastaus.data)
+        self.assertIn(b"kolmella voitolla ja kahden voiton johdolla", vastaus.data)
 
     def test_pvp_piilottaa_ensimmaisen_siirron(self):
         self.aloita_peli()
@@ -60,12 +61,12 @@ class WebAppTest(unittest.TestCase):
         with self.client.session_transaction() as tila:
             self.assertEqual(tila["peli"]["tekoalyn_muisti"], ["k", "p"])
 
-    def test_viides_voitto_paataa_ottelun(self):
+    def test_kolme_voittoa_kahden_johdolla_paataa_ottelun(self):
         self.aloita_peli()
         with self.client.session_transaction() as tila:
             peli = tila["peli"]
-            peli["eka_pisteet"] = 4
-            peli["toka_pisteet"] = 3
+            peli["eka_pisteet"] = 2
+            peli["toka_pisteet"] = 1
             tila["peli"] = peli
 
         self.valitse("k")
@@ -74,6 +75,57 @@ class WebAppTest(unittest.TestCase):
 
         self.assertIn(b"Pelaaja 1 voitti!", vastaus.data)
         self.assertIn(b"Uusintaottelu", vastaus.data)
+
+    def test_kaksi_voittoa_kahden_johdolla_ei_paata_ottelua(self):
+        self.aloita_peli()
+        with self.client.session_transaction() as tila:
+            peli = tila["peli"]
+            peli["eka_pisteet"] = 1
+            tila["peli"] = peli
+
+        self.valitse("k")
+        self.valitse("s")
+        vastaus = self.client.get("/peli")
+        self.assertNotIn(b"Ottelun voittaja", vastaus.data)
+        self.assertIn(b"Kierros 2", vastaus.data)
+
+        self.valitse("k")
+        self.valitse("s")
+        vastaus = self.client.get("/peli")
+        self.assertIn(b"Pelaaja 1 voitti!", vastaus.data)
+
+    def test_kolme_voittoa_yhden_johdolla_jatkaa_ottelua(self):
+        self.aloita_peli()
+        with self.client.session_transaction() as tila:
+            peli = tila["peli"]
+            peli["eka_pisteet"] = 2
+            peli["toka_pisteet"] = 2
+            peli["kierrokset"] = 4
+            tila["peli"] = peli
+
+        self.valitse("k")
+        self.valitse("s")
+        vastaus = self.client.get("/peli")
+        self.assertNotIn(b"Ottelun voittaja", vastaus.data)
+        self.assertIn(b"Kierros 6", vastaus.data)
+
+        self.valitse("k")
+        self.valitse("s")
+        vastaus = self.client.get("/peli")
+        self.assertIn(b"Pelaaja 1 voitti!", vastaus.data)
+
+    def test_toisen_pelaajan_kolmen_voiton_johto_paataa_ottelun(self):
+        self.aloita_peli()
+        with self.client.session_transaction() as tila:
+            peli = tila["peli"]
+            peli["eka_pisteet"] = 1
+            peli["toka_pisteet"] = 2
+            tila["peli"] = peli
+
+        self.valitse("s")
+        self.valitse("k")
+        vastaus = self.client.get("/peli")
+        self.assertIn(b"Pelaaja 2 voitti!", vastaus.data)
 
     def test_tasapeli_ei_kerrytä_voittoa(self):
         self.aloita_peli()
