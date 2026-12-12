@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Kivi, paperi, sakset</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">✊</span>
+      <span>Kivi, paperi, sakset</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Pieni peli, suuret ratkaisut</p>
+      <h1>Valitse vastustajasi.</h1>
+      <p class="intro-copy">Pelaa kaveria tai tekoälyä vastaan. Ensimmäinen viiteen voittoon vie ottelun.</p>
+    </section>
+
+    <section class="mode-grid" aria-label="Valitse pelimuoto">
+      {% for tunnus, nimi in pelimuodot.items() %}
+      <form class="mode-card" action="{{ url_for('uusi_peli') }}" method="post">
+        <input type="hidden" name="pelimuoto" value="{{ tunnus }}">
+        <div class="mode-icon" aria-hidden="true">{% if tunnus == "pvp" %}👥{% elif tunnus == "ai" %}🤖{% else %}🧠{% endif %}</div>
+        <h2>{{ nimi }}</h2>
+        <p>{% if tunnus == "pvp" %}Kaksi pelaajaa, yksi laite.{% elif tunnus == "ai" %}Haasta klassinen tekoäly.{% else %}Kokeile muistavaa tekoälyä.{% endif %}</p>
+        <button class="button button-primary" type="submit">Aloita peli <span aria-hidden="true">→</span></button>
+      </form>
+      {% endfor %}
+    </section>
+
+    <footer class="page-footer">Kivi voittaa sakset. Sakset voittavat paperin. Paperi voittaa kiven.</footer>
+  </main>
+</body>
+</html>

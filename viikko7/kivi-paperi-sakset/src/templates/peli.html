@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>{{ pelimuodon_nimi }} · Kivi, paperi, sakset</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page-shell game-shell">
+    <header class="game-header">
+      <a class="brand brand-link" href="{{ url_for('etusivu') }}"><span class="brand-mark" aria-hidden="true">✊</span><span>Kivi, paperi, sakset</span></a>
+      <span class="mode-pill">{{ pelimuodon_nimi }}</span>
+    </header>
+
+    <section class="score-card" aria-label="Ottelun tulos">
+      <div class="score-player">
+        <span class="score-label">{{ pelaaja1_nimi }}</span>
+        <strong class="score-number">{{ peli.eka_pisteet }}</strong>
+      </div>
+      <div class="score-divider" aria-hidden="true">:</div>
+      <div class="score-player">
+        <span class="score-label">{{ pelaaja2_nimi }}</span>
+        <strong class="score-number">{{ peli.toka_pisteet }}</strong>
+      </div>
+      <div class="draw-count">Tasapelit <strong>{{ peli.tasapelit }}</strong></div>
+    </section>
+
+    {% if peli.valmis %}
+    <section class="result-panel" aria-live="polite">
+      {% if peli.paattymisen_syy %}
+      <p class="eyebrow">Ottelu päättyi</p>
+      <h1>{{ peli.paattymisen_syy }}</h1>
+      {% elif voittajan_teksti %}
+      <p class="eyebrow">Ottelun voittaja</p>
+      <h1>{{ voittajan_teksti }}</h1>
+      {% endif %}
+      {% if peli.viimeisin_kierros %}
+      <p>Viimeisin kierros: {{ peli.viimeisin_kierros.tulos }}.</p>
+      {% endif %}
+      <div class="result-actions">
+        <form action="{{ url_for('uusi_peli') }}" method="post">
+          <input type="hidden" name="pelimuoto" value="{{ peli.pelimuoto }}">
+          <button class="button button-primary" type="submit">Uusintaottelu</button>
+        </form>
+        <a class="button button-subtle" href="{{ url_for('etusivu') }}">Valitse toinen pelimuoto</a>
+      </div>
+    </section>
+    {% else %}
+      {% if peli.pelimuoto == "pvp" and pelaajan_numero == 2 %}
+      <section class="turn-prompt" aria-live="polite">
+        <p class="eyebrow">Siirto vastaanotettu</p>
+        <h1>Pelaaja 2, sinun vuorosi.</h1>
+        <p>Pelaaja 1:n valinta pysyy salassa kierroksen loppuun asti.</p>
+      </section>
+      {% else %}
+      <section class="turn-prompt" aria-live="polite">
+        <p class="eyebrow">Kierros {{ peli.kierrokset + 1 }}</p>
+        <h1>{{ pelaaja }}, valitse siirtosi.</h1>
+        <p>{% if peli.pelimuoto == "pvp" %}Valinta piilotetaan seuraavalta pelaajalta.{% else %}Mitä näytät tekoälylle?{% endif %}</p>
+      </section>
+      {% endif %}
+
+      <form class="move-grid" action="{{ url_for('siirto') }}" method="post" aria-label="Valitse siirto">
+        {% for tunnus, siirto in siirrot.items() %}
+        <button class="move-button" type="submit" name="siirto" value="{{ tunnus }}">
+          <span class="move-emoji" aria-hidden="true">{{ siirto[1] }}</span>
+          <span>{{ siirto[0] }}</span>
+        </button>
+        {% endfor %}
+      </form>
+
+      {% if peli.viimeisin_kierros %}
+      <section class="last-round" aria-live="polite">
+        <span class="eyebrow">Viimeisin kierros</span>
+        <p><strong>{{ peli.viimeisin_kierros.tulos }}</strong></p>
+        <p>{{ pelaaja1_nimi }}: {{ siirrot[peli.viimeisin_kierros.eka_siirto][0] }} <span aria-hidden="true">{{ siirrot[peli.viimeisin_kierros.eka_siirto][1] }}</span>
+          <span class="round-separator">·</span>
+          {{ pelaaja2_nimi }}: {{ siirrot[peli.viimeisin_kierros.toka_siirto][0] }} <span aria-hidden="true">{{ siirrot[peli.viimeisin_kierros.toka_siirto][1] }}</span></p>
+      </section>
+      {% endif %}
+
+      <form class="end-game-form" action="{{ url_for('lopeta_peli') }}" method="post">
+        <button class="button button-subtle" type="submit">Lopeta peli</button>
+      </form>
+    {% endif %}
+  </main>
+</body>
+</html>

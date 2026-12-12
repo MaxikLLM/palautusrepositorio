@@ -57,11 +57,35 @@ Käynnistä peli:
 uv run src/index.py
 ```
 
+Käynnistä web-käyttöliittymä:
+
+```bash
+uv run src/web_app.py
+```
+
+Web-käyttöliittymä avautuu osoitteessa `http://127.0.0.1:5000`.
+
+Suorita testit:
+
+```bash
+uv run python -m unittest discover -s tests
+```
+
+Suorita Robot Framework -testit (testisarja käynnistää web-sovelluksen itse):
+
+```bash
+uv run robotcode robot
+```
+
+Robot Framework -raportit luodaan hakemistoon `results/robot/`.
+
 ## Tarkistus
 
 Ennen valmiiksi ilmoittamista varmista, että:
 
 - projekti käynnistyy ilman virheitä;
+- web-käyttöliittymä käynnistyy ja kaikki kolme pelimuotoa toimivat;
+- Robot Framework -testit voi ajaa komennolla `uv run robotcode robot`;
 - pelaaja vs. pelaaja toimii;
 - pelaaja vs. perinteinen tekoäly toimii;
 - pelaaja vs. parannettu tekoäly toimii;

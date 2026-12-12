@@ -1,0 +1,2 @@
+paths = ["tests/robot"]
+output-dir = "results/robot"
